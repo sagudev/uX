@@ -25,6 +25,9 @@ impl Display for TryFromIntError {
 #[cfg(feature = "std")]
 impl std::error::Error for TryFromIntError {}
 
+#[cfg(not(feature = "std"))]
+impl core::error::Error for TryFromIntError {}
+
 // Only implement if $from can be converted into $name lossless
 macro_rules! implement_from {
     {[$($name:ident),*], [$($from:ident),*] } => {$(implement_from!($name, $from);)*};
